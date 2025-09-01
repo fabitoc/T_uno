@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Catálogo de Autos - Demo con Modal</title>
+  <style>
+    :root{--accent:#0a74da;--bg:#f6f7fb}
+    body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;margin:0;background:var(--bg);color:#111}
+    header{background:#fff;padding:1rem 2rem;box-shadow:0 2px 6px rgba(10,10,10,.04);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+    .logo{font-weight:700;color:var(--accent)}
+    .hero{padding:2rem;display:flex;gap:1rem;align-items:center;justify-content:space-between}
+    .search{flex:1;max-width:720px}
+    .search input{width:100%;padding:.9rem 1rem;border-radius:10px;border:1px solid #e3e7ee}
+    .grid{display:grid;gap:1rem;padding:1rem 2rem;grid-template-columns:repeat(1,1fr)}
+    .card{cursor:pointer;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(10,10,10,.06);display:flex;flex-direction:column;transition:transform .2s}
+    .card:hover{transform:scale(1.02)}
+    .thumb{height:160px;background:#ddd;background-size:cover;background-position:center}
+    .card-body{padding:0.9rem 1rem;display:flex;flex-direction:column;gap:.5rem}
+    .meta{display:flex;justify-content:space-between;align-items:center}
+    .badge{padding:.25rem .6rem;border-radius:999px;font-size:.8rem;font-weight:600}
+    .available{background:rgba(23,163,91,.1);color:#177f44}
+    .unavailable{background:rgba(200,35,51,.08);color:#c82333}
+    @media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media(min-width:1024px){.grid{grid-template-columns:repeat(4,1fr)}}
+
+    /* ----- Modal ----- */
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:100}
+    .modal.active{display:flex}
+    .modal-content{background:#fff;border-radius:14px;max-width:600px;width:90%;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:fadeIn .3s ease}
+    @keyframes fadeIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+    .modal-header{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.5rem;border-bottom:1px solid #eee}
+    .modal-header h3{margin:0;font-size:1.2rem}
+    .close{background:none;border:none;font-size:1.5rem;cursor:pointer}
+    .modal-body{padding:1rem 1.5rem}
+    .modal-body img{width:100%;border-radius:10px;margin-bottom:1rem}
+    .modal-footer{padding:1rem 1.5rem;border-top:1px solid #eee;text-align:right}
+    .btn{padding:.5rem 1rem;border-radius:8px;background:var(--accent);color:#fff;border:none;cursor:pointer}
+    .btn:hover{opacity:.9}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">AutoInfo</div>
+    <nav aria-label="principal">
+      <a href="#" style="margin-right:1rem">Inicio</a>
+      <a href="#">Reservar</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title">Encuentra tu próximo auto</h1>
+        <p>Explora modelos, compara especificaciones y reserva una prueba.</p>
+      </div>
+      <div class="search" role="search">
+        <input type="search" aria-label="Buscar autos por marca o modelo" placeholder="Buscar marca, modelo o año..." />
+      </div>
+    </section>
+
+    <section aria-labelledby="catalogo-title">
+      <h2 id="catalogo-title" style="padding:0 2rem">Catálogo</h2>
+      <div class="grid">
+        <!-- Card 1 -->
+        <article class="card" data-title="Toyota Corolla 2022" data-info="Sedán · 35,000 km · Automático · Gasolina" data-price="$20,500" data-img="https://via.placeholder.com/800x500?text=Toyota+Corolla">
+          <div class="thumb" style="background-image:url('https://via.placeholder.com/800x500?text=Toyota+Corolla')"></div>
+          <div class="card-body">
+            <div class="meta">
+              <div>
+                <div style="font-weight:700">Toyota Corolla 2022</div>
+                <div style="font-size:.9rem;color:#666">Sedán · 35,000 km</div>
+              </div>
+              <div>
+                <span class="badge available">Disponible</span>
+              </div>
+            </div>
+            <div style="margin-top:.5rem;font-weight:600">$20,500</div>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="card" data-title="Ford Mustang 2021" data-info="Coupe · 18,000 km · Manual · Gasolina" data-price="$28,900" data-img="https://via.placeholder.com/800x500?text=Ford+Mustang">
+          <div class="thumb" style="background-image:url('https://via.placeholder.com/800x500?text=Ford+Mustang')"></div>
+          <div class="card-body">
+            <div class="meta">
+              <div>
+                <div style="font-weight:700">Ford Mustang 2021</div>
+                <div style="font-size:.9rem;color:#666">Coupe · 18,000 km</div>
+              </div>
+              <div>
+                <span class="badge unavailable">No disponible</span>
+              </div>
+            </div>
+            <div style="margin-top:.5rem;font-weight:600">$28,900</div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-title">Título</h3>
+        <button class="close" id="close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <img id="modal-img" src="" alt="Imagen del auto" />
+        <p id="modal-info"></p>
+        <strong id="modal-price"></strong>
+      </div>
+      <div class="modal-footer">
+        <button class="btn">Reservar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cards = document.querySelectorAll('.card');
+    const modal = document.getElementById('modal');
+    const closeBtn = document.getElementById('close');
+
+    const modalTitle = document.getElementById('modal-title');
+    const modalImg = document.getElementById('modal-img');
+    const modalInfo = document.getElementById('modal-info');
+    const modalPrice = document.getElementById('modal-price');
+
+    cards.forEach(card=>{
+      card.addEventListener('click', ()=>{
+        modal.classList.add('active');
+        modalTitle.textContent = card.dataset.title;
+        modalImg.src = card.dataset.img;
+        modalInfo.textContent = card.dataset.info;
+        modalPrice.textContent = card.dataset.price;
+      });
+    });
+
+    closeBtn.addEventListener('click', ()=> modal.classList.remove('active'));
+    modal.addEventListener('click', e=>{
+      if(e.target===modal) modal.classList.remove('active');
+    });
+  </script>
+</body>
+</html>
